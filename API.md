@@ -31,6 +31,8 @@ GET http://www.example.com/user?filter[name]=todd&filter[title]="grand poobah"
 ```
 
 ## Sorting
+The recommended approach is to utilize a `sort` query-string parameter that contains a delimited set of property names.  Behavior is, for each property name, sort in ascending order, and for each property prefixed with a dash (“`-`”) sort in descending order.  Separate each property name with a vertical bar (“`|`”), which is consistent with the separation of the name/value pairs in filtering, above. For example, if we want to retrieve users in order of their last name (`ascending`), first name (`ascending`) and hire date (`descending`), the request might look like this: 
+
 ```
 GET http://www.example.com/users?sort=last_name|first_name|-hire_date
 ```
