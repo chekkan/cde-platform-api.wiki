@@ -25,6 +25,10 @@ Content-Range: items 40-65/*
 ```
 GET http://www.example.com/users?filter="name::todd|city::denver|title::grand poobah”
 ```
+or [JSON API recommendation](http://jsonapi.org/recommendations/#filtering)
+```
+GET http://www.example.com/user?filter[name]=todd&filter[title]="grand poobah"
+```
 
 ## Sorting
 ```
