@@ -34,3 +34,45 @@ GET http://www.example.com/user?filter[name]=todd&filter[title]="grand poobah"
 ```
 GET http://www.example.com/users?sort=last_name|first_name|-hire_date
 ```
+
+## Asynchronous Processing
+
+Consider a situation when you need to create a resource and the operation takes long time to complete.
+
+```
+POST /photos HTTP/1.1
+```
+
+The request SHOULD return a status `202 Accepted` with a link in the `Content-Location` header.
+
+```
+HTTP/1.1 202 Accepted
+Content-Type: application/vnd.api+json
+Content-Location: https://example.com/photos/queue-jobs/5234
+
+{
+  "data": {
+    "type": "queue-jobs",
+    "id": "5234",
+    "attributes": {
+      "status": "Pending request, waiting other process"
+    },
+    "links": {
+      "self": "/photos/queue-jobs/5234"
+    }
+  }
+}
+```
+
+To check the status of the job process, a client can send a request to the location given earlier.
+```
+GET /photos/queue-jobs/5234 HTTP/1.1
+Accept: application/vnd.api+json
+```
+
+When job process is done, the request SHOULD return a status 303 See other with a link in Location header.
+```
+HTTP/1.1 303 See other
+Content-Type: application/vnd.api+json
+Location: https://example.com/photos/4577
+```
